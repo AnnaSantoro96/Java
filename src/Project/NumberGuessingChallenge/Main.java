@@ -33,7 +33,7 @@ public class Main {
 
             if(value == 0){
                 IO.println("Exit...");
-                isRunning = false;
+                break;
             }
 
             if (value < 0 || value > 5){
