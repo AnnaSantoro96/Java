@@ -1,11 +1,13 @@
 package Project.MediaManagement;
 
+import Project.Store.Type;
+
 public class CD extends Media{
     private String artist;
     private String genre;
     private String year;
 
-    public CD(String id, String type, String artist, String genre, String year){
+    public CD(String id, Type type, String artist, String genre, String year){
         super(id, type);
         setArtist(artist);
         setGenre(genre);

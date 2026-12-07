@@ -1,12 +1,14 @@
 package Project.MediaManagement;
 
+import Project.Store.Type;
+
 public class Vinyl extends Media{
     private String artist;
     private String genre;
     private String year;
     private String rpmType;
 
-    public Vinyl(String id, String type, String artist, String genre, String year, String rpmType){
+    public Vinyl(String id, Type type, String artist, String genre, String year, String rpmType){
         super(id, type);
         setArtist(artist);
         setGenre(genre);

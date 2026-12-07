@@ -1,10 +1,12 @@
 package Project.MediaManagement;
 
+import Project.Store.Type;
+
 public class Media {
     private String id;
-    private String type;
+    private Type type;
 
-    public Media(String id, String type){
+    public Media(String id, Type type){
         setId(id);
         setType(type);
     }
@@ -20,12 +22,12 @@ public class Media {
         this.id = id;
     }
 
-    public String getType() {
+    public Type getType() {
         return type;
     }
 
-    public void setType(String type) {
-        if(type == null || type.isBlank()){
+    public void setType(Type type) {
+        if(type == null){
             throw new IllegalArgumentException("Invalid type");
         }
         this.type = type;
