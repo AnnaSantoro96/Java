@@ -1,68 +1,84 @@
 package Project.MediaManagement;
 
-import Project.Store.Type;
+
+import Project.MediaManagement.Exception.MediaAlreadyExsistsException;
+import Project.MediaManagement.Exception.NoMediaAvailabelException;
 
 import java.util.ArrayList;
 
 public class Store {
-    private ArrayList<Media> medias;
+private ArrayList<Media> medias;
 
-    public Store(){
-        medias = new ArrayList<>();
+public Store(){
+    medias = new ArrayList<>();
+}
+
+    public void addMedia(Media media) throws MediaAlreadyExsistsException {
+
+        if(media == null){
+            throw new IllegalArgumentException("Invalid input");
+        }
+
+        for(Media m : medias){
+            if(m.getId().equalsIgnoreCase(media.getId())){
+                throw new MediaAlreadyExsistsException("The media is already present");
+            }
+        }
+
+        medias.add(media);
     }
 
-    public void addMedia(Media media){
-      if(media != null){
-          medias.add(media);
-      }else {
-          throw new IllegalArgumentException("Invalid media input");
-      }
+    public void removeMedia(Media media) throws NoMediaAvailabelException {
+
+        if(media == null){
+            throw new IllegalArgumentException("Invalid input");
+        }
+
+        for(Media m : medias){
+            if(!m.getId().equalsIgnoreCase(media.getId())){
+                throw new NoMediaAvailabelException("The media in not present");
+            }
+        }
+
+        medias.remove(media);
     }
 
     public void printAll() throws NoMediaAvailabelException {
-        if(medias.isEmpty()){
-            throw new NoMediaAvailabelException("No media availabe");
-        }else {
-            for (Media media : medias){
-                IO.println(media);
-            }
-        }
+    if(medias.isEmpty()){
+        throw new NoMediaAvailabelException("No Media availabel");
+    }
+    for(Media media : medias){
+        media.display();
+    }
     }
 
-    public void deleteMedia(String id){
-        boolean found = false;
-
-        for(int i = 0; i < medias.size(); i++){
-            if(medias.get(i).getId().equalsIgnoreCase(id)){
-                medias.remove(i);
-                found = true;
-                break;
-            }
+    public Media foundMidiaById(String id) throws NoMediaAvailabelException {
+        if(id == null || id.isBlank()){
+            throw new IllegalArgumentException("Invalid input");
         }
 
-        if(!found){
-            IO.println("Media not found");
-        }else{
-            IO.println("Media removed");
-        }
-    }
-
-    public Media searchMedia(String id){
-        for (Media media : medias){
-            if(media.getId().equalsIgnoreCase(id))
+        for(Media media : medias){
+            if(!media.getId().equalsIgnoreCase(id)){
+                throw new NoMediaAvailabelException("The media in not present");
+            }else {
                 return media;
+            }
         }
         return null;
     }
 
-    public int countMediaByType(Type type){
-        int count = 0;
+    public Media foundMediaByTitle(String title) throws NoMediaAvailabelException {
+        if(title == null || title.isBlank()){
+            throw new IllegalArgumentException("Invalid title");
+        }
 
         for(Media media : medias){
-            if(media.getType() == type){
-                count++;
+            if(!media.getTitle().equalsIgnoreCase(title)){
+                throw new NoMediaAvailabelException("The media is not present");
+            }else {
+                return media;
             }
         }
-        return count;
+        return null;
     }
 }

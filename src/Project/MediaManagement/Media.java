@@ -1,14 +1,21 @@
 package Project.MediaManagement;
 
-import Project.Store.Type;
+import Project.MediaManagement.Enum.Type;
 
-public class Media {
+public abstract class Media {
     private String id;
+    private String artist;
+    private String title;
+    private String genre;
+    private String year;
     private Type type;
 
-    public Media(String id, Type type){
+    public Media(String id, String artist, String title, String genre, String year, Type type){
         setId(id);
-        setType(type);
+        setArtist(artist);
+        setTitle(title);
+        setGenre(genre);
+        setYear(year);
     }
 
     public String getId() {
@@ -17,9 +24,53 @@ public class Media {
 
     public void setId(String id) {
         if(id == null || id.isBlank()){
-            throw new IllegalArgumentException("Invalid input");
+            throw new IllegalArgumentException("Invalid id");
         }
         this.id = id;
+    }
+
+    public String getArtist() {
+        return artist;
+    }
+
+    public void setArtist(String artist) {
+        if(artist == null || artist.isBlank()){
+            throw new IllegalArgumentException("Invalid artist");
+        }
+        this.artist = artist;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        if(title == null || title.isBlank()){
+            throw new IllegalArgumentException("Invalid title");
+        }
+        this.title = title;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public void setGenre(String genre) {
+        if(genre == null || genre.isBlank()){
+            throw new IllegalArgumentException("Invalid genre");
+        }
+        this.genre = genre;
+    }
+
+    public String getYear() {
+        return year;
+    }
+
+    public void setYear(String year) {
+        if(year == null || year.isBlank()){
+            throw new IllegalArgumentException("Invalid year");
+        }
+        this.year = year;
     }
 
     public Type getType() {
@@ -33,8 +84,5 @@ public class Media {
         this.type = type;
     }
 
-    @Override
-    public String toString() {
-        return "ID: " + getId() + "\nType: " + getType();
-    }
+    public abstract void display();
 }

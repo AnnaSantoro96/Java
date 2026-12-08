@@ -1,4 +1,4 @@
-package Project.Store;
+package Project.MediaManagement.Enum;
 
 public enum Type {
     CD,
