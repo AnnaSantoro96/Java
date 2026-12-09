@@ -16,6 +16,7 @@ public abstract class Media {
         setTitle(title);
         setGenre(genre);
         setYear(year);
+        setType(type);
     }
 
     public String getId() {

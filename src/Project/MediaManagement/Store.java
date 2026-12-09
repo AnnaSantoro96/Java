@@ -5,9 +5,10 @@ import Project.MediaManagement.Exception.MediaAlreadyExsistsException;
 import Project.MediaManagement.Exception.NoMediaAvailabelException;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Store {
-private ArrayList<Media> medias;
+final List<Media> medias;
 
 public Store(){
     medias = new ArrayList<>();
@@ -28,19 +29,18 @@ public Store(){
         medias.add(media);
     }
 
-    public void removeMedia(Media media) throws NoMediaAvailabelException {
-
-        if(media == null){
+    public void removeMedia(String id) throws NoMediaAvailabelException {
+        if(id == null || id.isBlank()){
             throw new IllegalArgumentException("Invalid input");
         }
 
-        for(Media m : medias){
-            if(!m.getId().equalsIgnoreCase(media.getId())){
-                throw new NoMediaAvailabelException("The media in not present");
+        for(int i = 0; i < medias.size(); i++){
+            if(medias.get(i).getId().equalsIgnoreCase(id)){
+                medias.remove(i);
+                return;
             }
         }
-
-        medias.remove(media);
+        throw new NoMediaAvailabelException("No media available");
     }
 
     public void printAll() throws NoMediaAvailabelException {
@@ -52,33 +52,58 @@ public Store(){
     }
     }
 
-    public Media foundMidiaById(String id) throws NoMediaAvailabelException {
+
+    public ArrayList<Media> findAllMediaById(String id){
         if(id == null || id.isBlank()){
-            throw new IllegalArgumentException("Invalid input");
+            throw new IllegalArgumentException("Invalid id");
         }
 
-        for(Media media : medias){
-            if(!media.getId().equalsIgnoreCase(id)){
-                throw new NoMediaAvailabelException("The media in not present");
-            }else {
-                return media;
+        ArrayList<Media> mediaById = new ArrayList<>();
+        for (Media media : medias){
+            if(media.getId().equalsIgnoreCase(id)){
+                mediaById.add(media);
             }
         }
-        return null;
+        return mediaById;
     }
 
-    public Media foundMediaByTitle(String title) throws NoMediaAvailabelException {
+    public ArrayList<Media> findAllMediaByTitle(String title){
         if(title == null || title.isBlank()){
             throw new IllegalArgumentException("Invalid title");
         }
 
-        for(Media media : medias){
-            if(!media.getTitle().equalsIgnoreCase(title)){
-                throw new NoMediaAvailabelException("The media is not present");
-            }else {
-                return media;
+        ArrayList<Media> mediaByTitle = new ArrayList<>();
+        for (Media media : medias){
+            if(media.getTitle().equalsIgnoreCase(title)){
+                mediaByTitle.add(media);
             }
         }
-        return null;
+        return mediaByTitle;
+    }
+
+    public ArrayList<Media> findAllMediaByArtist(String artist){
+        if(artist == null || artist.isBlank()){
+            throw new IllegalArgumentException("Invalid artist");
+        }
+
+        ArrayList<Media> mediaByArtist = new ArrayList<>();
+        for(Media media : medias){
+            if(media.getArtist().equalsIgnoreCase(artist)){
+                mediaByArtist.add(media);
+            }
+        }
+        return mediaByArtist;
+    }
+
+    public void printAllMediaByGener(String gener){
+        if(gener == null || gener.isBlank()){
+            throw new IllegalArgumentException("Invalid gener");
+        }
+
+        for(Media media : medias){
+            if(media.getGenre().equalsIgnoreCase(gener)){
+                IO.println(media);
+            }
+        }
     }
 }
