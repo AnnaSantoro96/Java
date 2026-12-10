@@ -29,6 +29,7 @@ public Store(){
         medias.add(media);
     }
 
+
     public void removeMedia(String id) throws NoMediaAvailabelException {
         if(id == null || id.isBlank()){
             throw new IllegalArgumentException("Invalid input");
@@ -102,7 +103,7 @@ public Store(){
 
         for(Media media : medias){
             if(media.getGenre().equalsIgnoreCase(gener)){
-                IO.println(media);
+                IO.println(media.getGenre());
             }
         }
     }
