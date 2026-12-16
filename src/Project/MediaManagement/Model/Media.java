@@ -1,17 +1,22 @@
-package Project.MediaManagement;
+package Project.MediaManagement.Model;
 
 import Project.MediaManagement.Enum.Type;
 
+import java.time.Year;
+
 public abstract class Media {
-    private String id;
+    private final String id;
     private String artist;
     private String title;
     private String genre;
-    private String year;
+    private int year;
     private Type type;
 
-    public Media(String id, String artist, String title, String genre, String year, Type type){
-        setId(id);
+    public Media(String id, String artist, String title, String genre, int year, Type type){
+        if(id == null || id.isBlank()){
+            throw new IllegalArgumentException("Invalid id");
+        }
+        this.id = id;
         setArtist(artist);
         setTitle(title);
         setGenre(genre);
@@ -21,13 +26,6 @@ public abstract class Media {
 
     public String getId() {
         return id;
-    }
-
-    public void setId(String id) {
-        if(id == null || id.isBlank()){
-            throw new IllegalArgumentException("Invalid id");
-        }
-        this.id = id;
     }
 
     public String getArtist() {
@@ -63,12 +61,12 @@ public abstract class Media {
         this.genre = genre;
     }
 
-    public String getYear() {
+    public int getYear() {
         return year;
     }
 
-    public void setYear(String year) {
-        if(year == null || year.isBlank()){
+    public void setYear(int year) {
+        if(year < 1900 || year > Year.now().getValue()){
             throw new IllegalArgumentException("Invalid year");
         }
         this.year = year;
@@ -85,5 +83,8 @@ public abstract class Media {
         this.type = type;
     }
 
-    public abstract void display();
+    @Override
+    public String toString() {
+        return "ID: " + getId() + "\nArtist: " + getArtist() + "\nTitle: " + getTitle() + "\nGenre: " + getGenre() + "\nYear: " + getYear() + "\nType: " + getType();
+    }
 }
