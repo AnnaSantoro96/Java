@@ -3,108 +3,153 @@ package Project.MediaManagement;
 
 import Project.MediaManagement.Exception.MediaAlreadyExsistsException;
 import Project.MediaManagement.Exception.NoMediaAvailabelException;
+import Project.MediaManagement.Model.Media;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.time.Year;
+import java.util.*;
 
 public class Store {
-final List<Media> medias;
+final Map<String, Media> medias;
 
 public Store(){
-    medias = new ArrayList<>();
+    medias = new HashMap<>();
 }
 
     public void addMedia(Media media) throws MediaAlreadyExsistsException {
-
         if(media == null){
-            throw new IllegalArgumentException("Invalid input");
+            throw new IllegalArgumentException("Invalid media");
         }
 
-        for(Media m : medias){
-            if(m.getId().equalsIgnoreCase(media.getId())){
-                throw new MediaAlreadyExsistsException("The media is already present");
-            }
+        if(medias.containsKey(media.getId())){
+            throw new MediaAlreadyExsistsException("The media is already present");
         }
 
-        medias.add(media);
+        medias.put(media.getId(), media);
     }
 
 
     public void removeMedia(String id) throws NoMediaAvailabelException {
         if(id == null || id.isBlank()){
-            throw new IllegalArgumentException("Invalid input");
+            throw new IllegalArgumentException("Invaid id");
         }
 
-        for(int i = 0; i < medias.size(); i++){
-            if(medias.get(i).getId().equalsIgnoreCase(id)){
-                medias.remove(i);
-                return;
-            }
+        if(!medias.containsKey(id)){
+            throw new NoMediaAvailabelException("The media is not present");
         }
-        throw new NoMediaAvailabelException("No media available");
-    }
 
-    public void printAll() throws NoMediaAvailabelException {
-    if(medias.isEmpty()){
-        throw new NoMediaAvailabelException("No Media availabel");
-    }
-    for(Media media : medias){
-        media.display();
-    }
+        medias.remove(id);
     }
 
 
-    public ArrayList<Media> findAllMediaById(String id){
+    public Media findMediaById(String id) throws NoMediaAvailabelException {
         if(id == null || id.isBlank()){
             throw new IllegalArgumentException("Invalid id");
         }
 
-        ArrayList<Media> mediaById = new ArrayList<>();
-        for (Media media : medias){
-            if(media.getId().equalsIgnoreCase(id)){
-                mediaById.add(media);
-            }
+        Media media = medias.get(id);
+
+        if(media == null){
+            throw new NoMediaAvailabelException("The media is not present");
         }
-        return mediaById;
+        return media;
     }
 
-    public ArrayList<Media> findAllMediaByTitle(String title){
+    public List<Media> findAllMediaByTitle(String title){
         if(title == null || title.isBlank()){
             throw new IllegalArgumentException("Invalid title");
         }
 
-        ArrayList<Media> mediaByTitle = new ArrayList<>();
-        for (Media media : medias){
+        List<Media> titles = new ArrayList<>();
+
+        for (Media media : medias.values()){
             if(media.getTitle().equalsIgnoreCase(title)){
-                mediaByTitle.add(media);
+                titles.add(media);
             }
         }
-        return mediaByTitle;
+        return titles;
     }
 
-    public ArrayList<Media> findAllMediaByArtist(String artist){
+    public List<Media> findAllMediaByArtist(String artist){
+       if(artist == null || artist.isBlank()){
+           throw new IllegalArgumentException("Invalid artist");
+       }
+
+       List<Media> artists = new ArrayList<>();
+
+       for(Media media : medias.values()){
+           if(media.getArtist().equalsIgnoreCase(artist)){
+               artists.add(media);
+           }
+       }
+       return artists;
+    }
+
+    public List<Media> findAllMediaByGenre(String genre){
+        if(genre == null || genre.isBlank()){
+            throw new IllegalArgumentException("Invalid genre");
+        }
+
+        List<Media> genres = new ArrayList<>();
+        for (Media media : medias.values()){
+            if(media.getGenre().equalsIgnoreCase(genre)){
+                genres.add(media);
+            }
+        }
+        return genres;
+    }
+
+    public void printAllMedia() throws NoMediaAvailabelException {
+      if(medias.isEmpty()){
+          throw new NoMediaAvailabelException("No media available");
+      }
+
+      for(Media media : medias.values()){
+          IO.println(media);
+      }
+    }
+
+    public void printAllMediaByYear(int year){
+        if(year < 1900 || year > Year.now().getValue()){
+            throw new IllegalArgumentException("Invalid year");
+        }
+
+        for(Media media : medias.values()){
+            if(media.getYear() == year){
+                IO.println(media);
+            }
+        }
+    }
+
+    public void updateMedia(String id, String artist, String title, String genre, int year) throws NoMediaAvailabelException {
+        if(id == null || id.isBlank()){
+            throw new IllegalArgumentException("Invalid id");
+        }
+
         if(artist == null || artist.isBlank()){
             throw new IllegalArgumentException("Invalid artist");
         }
 
-        ArrayList<Media> mediaByArtist = new ArrayList<>();
-        for(Media media : medias){
-            if(media.getArtist().equalsIgnoreCase(artist)){
-                mediaByArtist.add(media);
-            }
-        }
-        return mediaByArtist;
-    }
-
-    public void printAllMediaByGener(String gener){
-        if(gener == null || gener.isBlank()){
-            throw new IllegalArgumentException("Invalid gener");
+        if(title == null || title.isBlank()){
+            throw new IllegalArgumentException("Invalid title");
         }
 
-        for(Media media : medias){
-            if(media.getGenre().equalsIgnoreCase(gener)){
-                IO.println(media.getGenre());
-            }
+        if(genre == null || genre.isBlank()){
+            throw new IllegalArgumentException("Invalid genre");
         }
+
+        if(year < 1900 || year > Year.now().getValue()){
+            throw new IllegalArgumentException("Invalid year");
+        }
+
+        Media media = medias.get(id);
+
+        if(media == null){
+            throw new NoMediaAvailabelException("The media is not present");
+        }
+
+        media.setArtist(artist);
+        media.setTitle(title);
+        media.setGenre(genre);
+        media.setYear(year);
     }
 }
