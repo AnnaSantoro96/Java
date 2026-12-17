@@ -1,14 +1,7 @@
 package Project.MediaManagement.UI;
 
 import Project.MediaManagement.Enum.Type;
-import Project.MediaManagement.Exception.MediaAlreadyExsistsException;
-import Project.MediaManagement.Exception.NoMediaAvailabelException;
-import Project.MediaManagement.Model.CD;
-import Project.MediaManagement.Model.Media;
-import Project.MediaManagement.Model.Vinyl;
-import Project.MediaManagement.Store;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {

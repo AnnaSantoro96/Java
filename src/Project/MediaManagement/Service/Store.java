@@ -1,4 +1,4 @@
-package Project.MediaManagement;
+package Project.MediaManagement.Service;
 
 
 import Project.MediaManagement.Exception.MediaAlreadyExsistsException;
@@ -151,5 +151,50 @@ public Store(){
         media.setTitle(title);
         media.setGenre(genre);
         media.setYear(year);
+    }
+
+    public List<Media> getMediaSortedByTitle(){
+        List<Media> mediaSorted = new ArrayList<>(medias.values());
+
+        Comparator<Media> comparator = Comparator.comparing(Media::getTitle, String.CASE_INSENSITIVE_ORDER);
+        mediaSorted.sort(comparator);
+
+        return mediaSorted;
+    }
+
+    public List<Media> getMediaSortedByYear(){
+        List<Media> mediaSorted = new ArrayList<>(medias.values());
+
+        Comparator<Media> comparator = Comparator.comparing(Media::getYear);
+        mediaSorted.sort(comparator);
+
+        return mediaSorted;
+    }
+
+    public List<Media> getMediaSortedByArtist(){
+        List<Media> mediaSorted = new ArrayList<>(medias.values());
+
+        Comparator<Media> comparator = Comparator.comparing(Media::getArtist, String.CASE_INSENSITIVE_ORDER);
+        mediaSorted.sort(comparator);
+
+        return mediaSorted;
+    }
+
+    public List<Media> getMediaSortedByArtistAndTitle(){
+        List<Media> mediaSorted = new ArrayList<>(medias.values());
+
+        Comparator<Media> comparator = Comparator.comparing(Media::getArtist, String.CASE_INSENSITIVE_ORDER).thenComparing(Media::getTitle, String.CASE_INSENSITIVE_ORDER);
+        mediaSorted.sort(comparator);
+
+        return mediaSorted;
+    }
+
+    public List<Media> getMediaSortedByArtistYearTitle(){
+        List<Media> mediaSorted = new ArrayList<>(medias.values());
+
+        Comparator<Media> comparator = Comparator.comparing(Media::getArtist, String.CASE_INSENSITIVE_ORDER).thenComparing(Media::getYear, Comparator.reverseOrder()).thenComparing(Media::getTitle, String.CASE_INSENSITIVE_ORDER);
+        mediaSorted.sort(comparator);
+
+        return mediaSorted;
     }
 }
